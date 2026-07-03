@@ -20,6 +20,7 @@ async function getSummarizer() {
   return await self.Summarizer.create({
     outputLanguage: USER_LANGUAGE,
     sharedContext: summarizerContext,
+    format: "plain-text",
     type: "tldr",
     preference: "speed",
   });

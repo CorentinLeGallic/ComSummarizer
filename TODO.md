@@ -3,3 +3,4 @@ Idées d'améliorations :
 - Permettre à l'utilisateur de choisir sa langue
 - Afficher le résultat du summarize en streaming (plus joli)
 - Loader
+- Meilleure gestion erreurs

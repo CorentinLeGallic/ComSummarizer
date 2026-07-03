@@ -1,4 +1,13 @@
-async function addTranslation(newCommentNode, newCommentData, languageDetector) {
+const GET_COMMENT_NODE_FROM_TRANSLATE_BUTTON = {
+  youtube: getYouTubeCommentNodeFromTranslateButton,
+  reddit: getRedditCommentNodeFromTranslateButton,
+};
+
+async function addTranslation(
+  newCommentNode,
+  newCommentData,
+  languageDetector,
+) {
   // 1. Determine the comment language
 
   const commentText = newCommentData.text;
@@ -13,19 +22,22 @@ async function addTranslation(newCommentNode, newCommentData, languageDetector) 
   // 2. Add the "Translate" button
 
   renderTranslateButton(newCommentNode);
+}
 
-  // 2. Traduire le commentaire
+async function getCommentNodeFromTranslateButton(translateButton) {
+  return GET_COMMENT_NODE_FROM_TRANSLATE_BUTTON[SITE](translateButton);
+}
 
-  // let translator;
+function getYouTubeCommentNodeFromTranslateButton(translateButton) {
+  const commentNode = translateButton
+    .closest("ytd-comment-thread-renderer")
+    .querySelector("#content ytd-expander yt-attributed-string span");
+  return commentNode;
+}
 
-  // try {
-  //   translator = await getTranslator(commentLanguage, USER_LANGUAGE);
-  // } catch (error) {
-  //   console.error(error);
-  //   return;
-  // }
-
-  // const translatedComment = await translator.translate(commentText);
-
-  // console.log("Translation : ", commentLanguage, commentText, translatedComment);
+function getRedditCommentNodeFromTranslateButton(translateButton) {
+  const commentNode = translateButton
+    .closest("shreddit-comment")
+    .querySelector("[slot='comment']");
+  return commentNode;
 }
