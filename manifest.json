@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ComSummarizer",
+  "version": "1.0",
+  "description": "Résume et traduit automatiquement les commentaires YouTube et Reddit via l'IA locale de Chrome.",
+  "permissions": [
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.reddit.com/*"
+      ],
+      "js": [
+        "src/initializers/website.js",
+        "src/initializers/translations.js",
+
+        "src/helpers/browserAI.js",
+        "src/helpers/comments.js",
+        "src/helpers/summary.js",
+        "src/helpers/translation.js",
+
+        "src/interface/summary.js",
+        "src/interface/translation.js",
+        
+        "src/content.js"
+      ],
+      "css": ["src/styles/style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
